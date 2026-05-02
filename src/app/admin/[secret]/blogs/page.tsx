@@ -55,7 +55,7 @@ export default function AdminBlogsPage() {
 
   const fetchBlogs = async () => {
     try {
-      const res = await fetch("/api/blogs");
+      const res = await fetch("/api/blogs?all=true");
       const data = await res.json();
       setBlogs(data);
     } catch (error) {

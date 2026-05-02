@@ -76,12 +76,12 @@ export default function DashboardPage() {
     const fetchStats = async () => {
       try {
         const [offersRes, worksRes, blogsRes, testimonialsRes, messagesRes, faqsRes] = await Promise.all([
-          fetch("/api/our-offers"),
-          fetch("/api/our-works"),
-          fetch("/api/blogs"),
-          fetch("/api/testimonials"),
+          fetch("/api/our-offers?all=true"),
+          fetch("/api/our-works?all=true"),
+          fetch("/api/blogs?all=true"),
+          fetch("/api/testimonials?all=true"),
           fetch("/api/contact"),
-          fetch("/api/faqs")
+          fetch("/api/faqs?all=true")
         ]);
 
         const [offers, works, blogs, testimonials, messages, faqs] = await Promise.all([

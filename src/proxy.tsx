@@ -9,8 +9,8 @@ export function proxy(request: NextRequest) {
     // ── Block any /admin path with a wrong or missing secret slug ──────────
     // Rewrites to /not-found so the response is indistinguishable from a real 404.
     // Prevents slug enumeration without leaking route existence.
-    const cleanSecret = secret?.replace(/\/$/, "");
-    console.log(`[Proxy] Path: ${pathname}, Secret: ${secret}, Clean: ${cleanSecret}`);
+    const cleanSecret = secret?.trim().replace(/\/$/, "");
+    // console.log(`[Proxy] Path: ${pathname}, Secret: ${secret}, Clean: ${cleanSecret}`);
 
     if (pathname.startsWith("/admin")) {
         if (!cleanSecret || !pathname.includes(`/${cleanSecret}`)) {

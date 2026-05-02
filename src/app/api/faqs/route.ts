@@ -1,12 +1,26 @@
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import dbConnect from "@/lib/db";
 import Faq from "@/models/Faq";
 import { isAuthenticated } from "@/lib/auth";
 
-// Public GET: List all active FAQs
-export async function GET() {
+// Prevent Vercel edge caching — always serve fresh data from MongoDB
+export const dynamic = "force-dynamic";
+
+// GET: Public returns active FAQs. ?all=true (authenticated) returns all for admin.
+export async function GET(req: NextRequest) {
   try {
     await dbConnect();
+    const showAll = req.nextUrl.searchParams.get("all") === "true";
+
+    if (showAll) {
+      if (!await isAuthenticated()) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+      const faqs = await Faq.find().sort({ order: 1 });
+      return NextResponse.json(faqs);
+    }
+
     const faqs = await Faq.find({ isActive: true }).sort({ order: 1 });
     return NextResponse.json(faqs);
   } catch (error) {

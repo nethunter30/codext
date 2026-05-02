@@ -40,7 +40,7 @@ export default function AdminFaqsPage() {
 
   const fetchFaqs = async () => {
     try {
-      const res = await fetch("/api/faqs");
+      const res = await fetch("/api/faqs?all=true");
       const data = await res.json();
       setFaqs(data);
     } catch (error) {

@@ -3,6 +3,8 @@ import dbConnect from "@/lib/db";
 import Testimonial from "@/models/Testimonial";
 import { isAuthenticated } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
+
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     if (!await isAuthenticated()) {

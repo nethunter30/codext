@@ -3,6 +3,10 @@ import dbConnect from "@/lib/db";
 import Message from "@/models/Message";
 import { isAuthenticated } from "@/lib/auth";
 
+// Prevent Vercel edge caching
+export const dynamic = "force-dynamic";
+
+
 // Public POST: Send a message
 export async function POST(req: Request) {
   try {

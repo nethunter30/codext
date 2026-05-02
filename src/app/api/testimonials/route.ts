@@ -1,12 +1,26 @@
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import dbConnect from "@/lib/db";
 import Testimonial from "@/models/Testimonial";
 import { isAuthenticated } from "@/lib/auth";
 
-// Public GET: List all active testimonials
-export async function GET() {
+// Prevent Vercel edge caching — always serve fresh data from MongoDB
+export const dynamic = "force-dynamic";
+
+// GET: Public returns active testimonials. ?all=true (authenticated) returns all for admin.
+export async function GET(req: NextRequest) {
   try {
     await dbConnect();
+    const showAll = req.nextUrl.searchParams.get("all") === "true";
+
+    if (showAll) {
+      if (!await isAuthenticated()) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
+      const testimonials = await Testimonial.find().sort({ createdAt: -1 });
+      return NextResponse.json(testimonials);
+    }
+
     const testimonials = await Testimonial.find({ isActive: true }).sort({ createdAt: -1 });
     return NextResponse.json(testimonials);
   } catch (error) {

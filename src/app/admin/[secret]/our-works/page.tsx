@@ -59,7 +59,7 @@ export default function AdminWorksPage() {
 
   const fetchWorks = async () => {
     try {
-      const res = await fetch("/api/our-works");
+      const res = await fetch("/api/our-works?all=true");
       const data = await res.json();
       setWorks(data);
     } catch (error) {

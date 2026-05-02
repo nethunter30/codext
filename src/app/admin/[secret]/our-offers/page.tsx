@@ -65,7 +65,7 @@ export default function AdminOffersPage() {
 
   const fetchOffers = async () => {
     try {
-      const res = await fetch("/api/our-offers");
+      const res = await fetch("/api/our-offers?all=true");
       const data = await res.json();
       setOffers(data);
       setLoading(false);

@@ -45,7 +45,7 @@ export default function AdminTestimonialsPage() {
 
   const fetchTestimonials = async () => {
     try {
-      const res = await fetch("/api/testimonials");
+      const res = await fetch("/api/testimonials?all=true");
       const data = await res.json();
       setTestimonials(data);
     } catch (error) {
