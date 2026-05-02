@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { Menu, X, Rocket } from "lucide-react";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
 import { cn } from "./utils";
 import MobileMenu from "./MobileMenu";
+import Link from "next/link";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -36,12 +37,18 @@ const Header = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-premium rounded-lg flex items-center justify-center">
-            <Rocket className="w-5 h-5 text-white" />
+          <div className="relative w-10 h-10 overflow-hidden rounded-lg">
+            <Image
+              src="/enteropia.png"
+              alt="Enteropia Logo"
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
-          <span className="text-xl font-bold tracking-tight text-foreground">
-            Codext
-          </span>
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            Enteropia
+          </h2>
         </Link>
 
         {/* Desktop Navigation */}
@@ -57,15 +64,7 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <Link
-            href="#"
-            className="bg-gradient-premium text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-0.5"
-          >
-            Free Trial
-          </Link>
-        </div>
+       
 
         {/* Mobile Menu Button */}
         <button

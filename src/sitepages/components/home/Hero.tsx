@@ -20,7 +20,7 @@ const Hero = () => {
           transition={{ duration: 0.6 }}
         >
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-            Codext one of <br />
+            Enteropia one of <br />
             the best system <br />
             in <span className="text-gradient">SAAS..</span>
           </h1>
@@ -54,7 +54,7 @@ const Hero = () => {
           <div className="relative z-10 w-full  flex items-center justify-center">
             <Image
               src="/assets/hero-illustration.png"
-              alt="Codext Platform"
+              alt="Enteropia Platform"
               width={650}
               height={450}
               className="object-contain drop-shadow-2xl"

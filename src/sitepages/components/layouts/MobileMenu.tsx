@@ -81,22 +81,6 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navLinks }) =>
               </motion.div>
             ))}
           </motion.nav>
-
-          <motion.div
-            variants={linkVariants}
-            className="mt-12 flex flex-col gap-4"
-          >
-            <Link
-              href="#"
-              className="bg-gradient-premium text-white px-8 py-4 rounded-xl text-center font-bold text-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1"
-              onClick={onClose}
-            >
-              Start Free Trial
-            </Link>
-            <p className="text-center text-sm text-muted-foreground mt-4">
-              Join thousands of forward-thinking companies.
-            </p>
-          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

@@ -85,6 +85,11 @@ const Pricing = () => {
               </ul>
 
               <button 
+                onClick={() => {
+                  const phoneNumber = "919900112530";
+                  const message = `Hi, I'm interested in the ${plan.name} plan ${plan.price === "Custom" ? "" : `priced at $${plan.price}/mo`}. Can you provide more details?`;
+                  window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank");
+                }}
                 className={`w-full py-4 rounded-xl font-bold transition-all ${
                   plan.popular 
                     ? "bg-primary text-white shadow-lg shadow-primary/30 hover:shadow-xl" 

@@ -1,6 +1,6 @@
-import React from "react";
+import Image from "next/image";
+import { Globe, Mail, ExternalLink, Share2 } from "lucide-react";
 import Link from "next/link";
-import { Rocket, Globe, Mail, ExternalLink, Share2 } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -8,15 +8,20 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
         <div className="col-span-1 md:col-span-1">
           <Link href="/" className="flex items-center gap-2 mb-6">
-            <div className="w-8 h-8 bg-gradient-premium rounded-lg flex items-center justify-center">
-              <Rocket className="w-5 h-5 text-white" />
+            <div className="relative w-8 h-8 overflow-hidden rounded-lg">
+              <Image
+                src="/enteropia.png"
+                alt="Enteropia Logo"
+                fill
+                className="object-contain"
+              />
             </div>
-            <span className="text-xl font-bold tracking-tight text-foreground">
-              Codext
-            </span>
+            <h2 className="text-xl font-bold tracking-tight text-foreground">
+              Enteropia
+            </h2>
           </Link>
           <p className="text-muted-foreground text-sm leading-relaxed mb-8 pr-4">
-            Codext is one of the leading SaaS platforms helping businesses scale
+            Enteropia is one of the leading SaaS platforms helping businesses scale
             with modern technology and secure systems.
           </p>
           <div className="flex gap-4">
@@ -72,7 +77,7 @@ const Footer = () => {
 
       <div className="max-w-7xl mx-auto pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Codext. All rights reserved.
+          © {new Date().getFullYear()} Enteropia. All rights reserved.
         </p>
       </div>
     </footer>

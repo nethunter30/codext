@@ -59,23 +59,27 @@ export default function ContactUsPage() {
         setError("");
 
         try {
-            const res = await fetch("/api/contact", {
+            // Construct WhatsApp message
+            const phoneNumber = "919900112530";
+            const message = `*New Inquiry from Contact Form*\n\n*Name:* ${formData.fullName}\n*Email:* ${formData.email}\n*Subject:* ${formData.subject}\n*Message:* ${formData.message}`;
+            
+            // Open WhatsApp
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank");
+            
+            // Still submit to API for records
+            await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData)
             });
 
-            if (res.ok) {
-                setFormSubmitted(true);
-                setFormData({
-                    fullName: "",
-                    email: "",
-                    subject: "General Inquiry",
-                    message: ""
-                });
-            } else {
-                setError("Failed to send message. Please try again.");
-            }
+            setFormSubmitted(true);
+            setFormData({
+                fullName: "",
+                email: "",
+                subject: "General Inquiry",
+                message: ""
+            });
         } catch (err) {
             setError("Something went wrong. Please check your connection.");
         } finally {
@@ -116,8 +120,8 @@ export default function ContactUsPage() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
                                 {[
-                                    { icon: Mail, title: "Email Us", detail: "hello@codext.io", sub: "Support available 24/7" },
-                                    { icon: Phone, title: "Call Us", detail: "+1 (555) 000-1234", sub: "Mon-Fri from 9am to 6pm" },
+                                    { icon: Mail, title: "Email Us", detail: "hello@enteropia.io", sub: "Support available 24/7" },
+                                    { icon: Phone, title: "Call Us", detail: "+91 9900112530", sub: "Mon-Sat from 9am to 6pm" },
                                     { icon: MapPin, title: "Visit Us", detail: "123 Innovation Way", sub: "Silicon Valley, CA 94025" }
                                 ].map((item, i) => (
                                     <motion.div
